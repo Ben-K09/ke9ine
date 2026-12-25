@@ -3,11 +3,12 @@
   const liveSection = document.getElementById("liveSec");
   if (!liveSection) return;
 
-  const images = [
-    "screensaver/screen1.jpg",
-    "screensaver/screen2.jpg",
-    "screensaver/screen3.jpg",
-    "screensaver/screen4.jpg"
+const images = [
+  "screensaver/screen1.jpg.JPEG",
+  "screensaver/screen2.jpg.JPEG",
+  "screensaver/screen3.jpg.JPEG",
+  "screensaver/screen4.jpg.JPEG"
+
   ];
 
   const style = document.createElement("style");
