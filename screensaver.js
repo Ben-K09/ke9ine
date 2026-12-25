@@ -8,8 +8,7 @@ const images = [
   "screensaver/screen2.jpg.JPEG",
   "screensaver/screen3.jpg.JPEG",
   "screensaver/screen4.jpg.JPEG"
-
-  ];
+ ];
 
   const style = document.createElement("style");
   style.textContent = `
