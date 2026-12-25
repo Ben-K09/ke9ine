@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ke9ine | Gaming streams from Neon City</title>
+<meta name="claude:search" content="Animated single-page site for ke9ine, a YouTube gaming streamer with a neon sunset Vice City look. It shows a live-now player when streaming, the latest stream cards that open a player, a weekly schedule with countdown, time zone switch and calendar button, and a Discord community card.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Manrope:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="ke9ine: GTA VI livestreams on YouTube with Sinhala commentary, plus racing community nights. See the schedule and join the Discord.">
+<meta property="og:title" content="ke9ine | GTA VI livestreams">
+<meta property="og:description" content="Live GTA VI streams with Sinhala commentary. Schedule, latest streams and Discord.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://i.ytimg.com/vi/wU4DGxp77kM/hqdefault.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A0812'/%3E%3Ctext x='50' y='66' font-size='50' font-weight='900' text-anchor='middle' fill='%23FF2E93' font-family='Arial'%3Ek9%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0A0812;--card:#141122;--pink:#FF2E93;--orange:#FF7A00;--cyan:#00F0FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:#fff;font:16px/1.6 Manrope,'Noto Sans Sinhala',system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.25;background:repeating-linear-gradient(0deg,transparent 0 3px,#0008 3px 4px)}
+h1,h2,h3,.logo{font-family:Unbounded,'Noto Sans Sinhala',system-ui,sans-serif;line-height:1.1}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:24px;padding:12px 5vw;background:#0a0812aa;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff1a}
+.logo{font-weight:900;font-size:1.3rem;text-shadow:0 0 10px var(--pink),0 0 28px var(--pink);margin-right:auto}
+.links{display:flex;gap:22px;font-size:.9rem}.links a:hover{color:var(--cyan)}
+.btn{display:inline-block;padding:13px 22px;border-radius:99px;font-weight:700;background:linear-gradient(95deg,var(--pink),var(--orange));color:#0A0812}
+.btn.ghost{background:none;color:#fff;border:1px solid var(--cyan)}
+.small{padding:8px 16px;font-size:.78rem;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 24px var(--pink)}}
+section{max-width:1200px;margin:auto;padding:90px 5vw}
+h2{font-size:clamp(1.6rem,4vw,2.6rem);margin-bottom:32px}
+.hero{min-height:calc(100vh - 70px);display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding-block:40px}
+h1{font-size:clamp(2.3rem,6vw,5rem);font-weight:900}
+h1 span{display:block}
+h1 .name{background:linear-gradient(90deg,var(--pink),var(--orange),var(--cyan),var(--pink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.badge{display:inline-flex;gap:10px;align-items:center;padding:6px 14px;border:1px solid var(--pink);border-radius:99px;font-size:.85rem;margin-bottom:22px;animation:pulse 2s infinite}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--pink)}
+.lead{max-width:46ch;margin:20px 0 28px;color:#d6d0e8}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.scene{aspect-ratio:4/5;max-height:72vh;width:100%;border-radius:28px;position:relative;overflow:hidden;border:1px solid #ff2e9366;box-shadow:0 30px 90px #ff2e9340;background:linear-gradient(#1b0b3b,#7a1d6f 45%,#ff2e93 62%,#ff7a00 70%,#0A0812 70.2%)}
+.scene>*{position:absolute}
+.sun{width:62%;aspect-ratio:1;border-radius:50%;left:19%;top:24%;background:linear-gradient(#ffe36e,#ff7a00 50%,#ff2e93);-webkit-mask:linear-gradient(#000 55%,transparent 0) top/100% 100% no-repeat,repeating-linear-gradient(#000 0 9px,transparent 9px 14px);mask:linear-gradient(#000 55%,transparent 0) top/100% 100% no-repeat,repeating-linear-gradient(#000 0 9px,transparent 9px 14px);box-shadow:0 0 60px #ff7a00}
+.grid3d{left:-50%;right:-50%;bottom:0;height:30%;background:linear-gradient(90deg,var(--cyan) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(var(--cyan) 1px,transparent 1px) 0 0/40px 26px;transform:perspective(220px) rotateX(55deg);transform-origin:top;opacity:.5}
+.palm{bottom:22%;width:46%;fill:#0A0812;filter:drop-shadow(0 0 6px var(--cyan))}
+.palm.a{left:-6%}.palm.b{right:-8%;width:36%;scale:-1 1}
+.tag{left:20px;bottom:20px;font:900 1.4rem Unbounded,sans-serif;text-shadow:0 0 12px var(--cyan)}
+.glare{inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,30%),#fff3,transparent 45%);pointer-events:none}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.video{background:var(--card);border:1px solid #ffffff14;border-radius:18px;overflow:hidden;color:#fff;font:inherit;text-align:left;cursor:pointer;position:relative;transition:border-color .2s,box-shadow .2s}
+.video:hover,.video:focus-visible{border-color:var(--cyan);box-shadow:0 0 26px #00f0ff66}
+.thumb{display:block;aspect-ratio:16/9;position:relative;background:radial-gradient(circle at 70% 55%,var(--b) 0 18%,transparent 19%),linear-gradient(160deg,#171033,var(--a))}
+.thumb b{position:absolute;left:16px;top:14px;font:900 1.5rem Unbounded,sans-serif;text-shadow:3px 3px #0A0812}
+.thumb em{position:absolute;right:10px;bottom:10px;background:#000c;padding:1px 8px;border-radius:6px;font:700 .78rem Manrope,sans-serif}
+.info{display:block;padding:14px 16px}.info strong{display:block}.info small,.muted{color:#aaa3c2}
+.split{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+.count{font:900 clamp(1.5rem,3.5vw,2.4rem) Unbounded,sans-serif;color:var(--cyan);font-variant-numeric:tabular-nums;margin-bottom:18px}
+.slot{display:grid;grid-template-columns:90px 1fr auto;gap:12px;width:100%;padding:14px 16px;margin-bottom:10px;background:var(--card);border:1px solid #ffffff14;border-radius:12px;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.slot[aria-pressed=true]{border-color:var(--pink);box-shadow:inset 4px 0 var(--pink)}
+.discord{padding:32px;border-radius:24px;background:linear-gradient(150deg,#2a1450,var(--card) 60%);border:1px solid #00f0ff55}
+.discord .num{font:900 3rem Unbounded,sans-serif}
+.online{color:var(--cyan);margin-bottom:22px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.box{background:var(--card);padding:28px;border-radius:22px;border:1px solid #ffffff14;transition:translate .25s,box-shadow .25s}
+.box:hover{translate:0 -8px;box-shadow:0 18px 40px #ff2e9333}
+.wide{grid-column:span 2}.box h3{margin-bottom:14px;font-size:1.15rem}.box ul{list-style:none;color:#d6d0e8}.box a{color:var(--cyan);text-decoration:underline}
+footer{text-align:center;padding:0 5vw 40px}
+.horizon{height:2px;margin:0 -5vw 36px;background:linear-gradient(90deg,transparent,var(--pink),var(--orange),var(--cyan),transparent);background-size:200% 100%;animation:flow 5s linear infinite;box-shadow:0 0 22px var(--pink)}
+.social{display:flex;justify-content:center;gap:18px;margin-bottom:18px}
+.social a{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff33;display:grid;place-items:center}.social a:hover{border-color:var(--pink);box-shadow:0 0 18px var(--pink)}
+.social svg{width:21px;height:21px;fill:currentColor}
+dialog{margin:auto;width:min(860px,92vw);background:var(--card);color:#fff;border:1px solid var(--pink);border-radius:18px;overflow:hidden}
+dialog::backdrop{background:#05030bdd}
+.screen{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(120deg,#2a1450,#ff2e93,#ff7a00,#141122);background-size:300% 100%;animation:flow 6s linear infinite}
+.paused{animation-play-state:paused}
+.bar{height:5px;background:#ffffff22}.bar i{display:block;height:100%;width:0;background:var(--cyan)}
+.controls{display:flex;gap:12px;align-items:center;padding:14px;flex-wrap:wrap}.controls span{margin-right:auto}
+.controls button{font:700 .85rem Manrope,sans-serif;cursor:pointer;border:1px solid var(--cyan);background:none;color:#fff;padding:7px 16px;border-radius:99px}
+.tz{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tz button{font:700 .8rem Manrope,sans-serif;color:#fff;background:none;border:1px solid #ffffff33;border-radius:99px;padding:6px 14px;cursor:pointer}.tz button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+[hidden]{display:none!important}#liveBox{aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--pink);box-shadow:0 0 40px #ff2e9355;display:grid;place-items:center;text-align:center;padding:0}
+@media(max-width:900px){.hero,.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.scene{max-width:460px;margin:auto}}
+@media(max-width:640px){nav{flex-wrap:wrap;gap:8px}.links{order:3;width:100%;overflow-x:auto;white-space:nowrap}html{scroll-padding-top:120px}.cards,.bento{grid-template-columns:1fr}.wide{grid-column:auto}section{padding-block:60px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top">ke9ine</a>
+  <div class="links"><a href="#streams">Live/Streams</a><a href="#highlights">Highlights</a><a href="#schedule">Schedule</a><a href="#socials">Socials</a></div>
+  <a class="btn small magnet" data-link="youtube">WATCH ON YOUTUBE</a>
+</nav>
+
+<main id="top">
+<section class="hero" id="streams">
+  <div>
+    <div class="badge in"><i></i><span id="status">Checking the schedule</span></div>
+    <h1><span class="in">WELCOME TO</span><span class="in name">KE9INE</span></h1>
+    <p class="lead in">Endurance racing, long-haul trucking and story games, streamed on YouTube. Mostly Sinhala commentary, and English chat is welcome.</p>
+    <div class="row in"><a class="btn magnet" data-link="subscribe">Subscribe on YouTube</a><a class="btn ghost magnet" href="#highlights">See highlights</a></div>
+  </div>
+  <div class="scene tilt in" aria-label="Neon sunset with palm trees">
+    <div class="sun" data-depth="12"></div><div class="grid3d"></div>
+    <svg class="palm a" data-depth="30" viewBox="0 0 100 160"><path id="p" d="M46 160Q56 100 50 50Q30 38 4 58Q18 28 48 40Q30 14 8 18Q36 0 52 36Q60 4 90 8Q66 18 56 40Q84 28 98 56Q76 42 55 48Q66 100 58 160Z"/></svg>
+    <svg class="palm b" data-depth="20" viewBox="0 0 100 160"><use href="#p"/></svg>
+    <div class="tag" data-depth="40">ke9ine after dark</div><div class="glare"></div>
+  </div>
+</section>
+
+<section id="liveSec" hidden><h2>🔴 Live now</h2><div id="liveBox"></div><p style="margin-top:14px"><a class="btn ghost" id="liveLink" target="_blank" rel="noopener">Open on YouTube</a></p></section>
+
+<section id="highlights"><h2 class="reveal">Latest streams and highlights</h2><div class="cards" id="cards"></div></section>
+
+<section id="schedule" class="split">
+  <div>
+    <h2 class="reveal">Stream schedule</h2>
+    <p><b>Racing and driving:</b> Le Mans Ultimate, Euro Truck Simulator, plus online and other driving games.</p>
+    <p style="margin-bottom:22px"><b>Story games:</b> Dead Space and GTA 6.</p>
+    <p class="muted" id="nextName"></p><div class="count" id="count">--</div>
+    <div class="tz" role="group" aria-label="Time zone"><button data-z="SL">Sri Lanka</button><button data-z="UTC">UTC</button><button data-z="me">My time</button></div>
+    <div id="slots"></div>
+    <p style="margin:6px 0 16px"><a class="btn ghost" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a></p>
+    <p class="muted">SL is Sri Lanka time. Pick a day to count down to it.</p>
+  </div>
+  <aside class="discord reveal">
+    <h3>Join the crew on Discord</h3>
+    <p class="muted">Squad up, share clips and get a ping when the stream starts.</p>
+    <p class="num" data-count="52">52</p><p class="online">● members and growing</p>
+    <a class="btn magnet" data-link="discord">Join Discord</a>
+  </aside>
+</section>
+
+</main>
+
+<footer id="socials"><div class="horizon"></div>
+  <p style="margin-bottom:22px"><a class="btn ghost magnet" data-link="tip">Support the channel</a></p>
+  <div class="social">
+    <a data-link="youtube" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M3 5h18q2 0 2 3v8q0 3-2 3H3q-2 0-2-3V8q0-3 2-3zm7 4v6l6-3z"/></svg></a>
+    <a data-link="discord" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M8 5l1 2h6l1-2 4 1q3 5 3 11l-5 3-2-3H8l-2 3-5-3q0-6 3-11zm1 6a1.7 2 0 100 4 1.7 2 0 000-4zm6 0a1.7 2 0 100 4 1.7 2 0 000-4z"/></svg></a>
+    <a data-link="tiktok" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M13 2h4q0 4 5 5v4q-3 0-5-2v7a7 7 0 11-7-7v4a3 3 0 103 3z"/></svg></a>
+    <a data-link="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm5 3a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.5-3.2a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg></a>
+    <a data-link="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6q0-1 1-1h2V1h-3q-5 0-5 5v2H6v4h3v11h5V12h3l1-4z"/></svg></a>
+  </div>
+  <p class="muted">© 2026 ke9ine. All rights reserved.</p>
+</footer>
+name: Update videos
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node update.mjs
+        env:
+          YT_KEY: ${{ secrets.YT_KEY }}
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add videos.json
+          git diff --staged --quiet || (git commit -m "Update videos" && git push)
+
+{
+ "live": null,
+ "videos": [
+  {
+   "id": "wU4DGxp77kM",
+   "title": "🇱🇰 Main mission ඇ‌රෙන්න අනිත් හැම එකක්ම ගහමු | Grand Theft Auto 6 - Day 15"
+  },
+  {
+   "id": "IWSV-Vo9WqY",
+   "title": "🇱🇰 Main mission ඇ‌රෙන්න අනිත් හැම එකක්ම ගහමු | Grand Theft Auto 6 - Day 14"
+  },
+  {
+   "id": "ReJXY63i7e4",
+   "title": "🇱🇰 Vice City explore කරන ගමන් chill වෙන්න එන්න! | Grand Theft Auto 6 - Day 13"
+  },
+  {
+   "id": "FOH3aVEZ-zY",
+   "title": "ke9ine live stream replay"
+  }
+ ]
+}
+// Runs on GitHub Actions: fetches ke9ine's newest streams and live status, writes videos.json
+import { writeFileSync } from 'node:fs';
+const CHANNEL = 'UCG7cMFBM_zeZuaTgoNWj1Yg', KEY = process.env.YT_KEY;
+const api = async (path) => {
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/${path}&key=${KEY}`);
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+};
+const uploads = 'UU' + CHANNEL.slice(2);
+const list = await api(`playlistItems?part=contentDetails&playlistId=${uploads}&maxResults=8`);
+const ids = list.items.map(i => i.contentDetails.videoId);
+const vids = await api(`videos?part=snippet&id=${ids.join(',')}`);
+const items = ids.map(id => vids.items.find(v => v.id === id)).filter(Boolean)
+  .map(v => ({ id: v.id, title: v.snippet.title, live: v.snippet.liveBroadcastContent === 'live' }));
+const live = items.find(i => i.live);
+writeFileSync('videos.json', JSON.stringify({
+  live: live ? live.id : null,
+  videos: items.slice(0, 4).map(({ id, title }) => ({ id, title }))
+}, null, 1));
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="screen" id="screen" style="padding:0"></div>
+  <div class="controls"><span id="mTitle"></span><a id="watch" target="_blank" rel="noopener">Watch on YouTube</a><button id="close">Close</button></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// Replace these with your real channel and community links
+const LINKS={youtube:'https://www.youtube.com/channel/UCG7cMFBM_zeZuaTgoNWj1Yg',subscribe:'https://www.youtube.com/channel/UCG7cMFBM_zeZuaTgoNWj1Yg?sub_confirmation=1',discord:'https://discord.gg/MRvKNUy27',tiktok:'https://www.tiktok.com/@.ke9ine',instagram:'https://www.instagram.com/ke9ine',facebook:'https://www.facebook.com/ke9ine',tip:'https://streamlabs.com/ke9ine/tip'};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let liveId=null;
+$$('[data-link]').forEach(a=>{a.href=LINKS[a.dataset.link];if(a.href.startsWith('https')){a.target='_blank';a.rel='noopener'}});
+
+const videos=[
+ ['wU4DGxp77kM','🇱🇰 Main mission ඇ‌රෙන්න අනිත් හැම එකක්ම ගහමු | Grand Theft Auto 6 - Day 15','DAY 15','#ff2e93','#ff7a00'],
+ ['IWSV-Vo9WqY','🇱🇰 Main mission ඇ‌රෙන්න අනිත් හැම එකක්ම ගහමු | Grand Theft Auto 6 - Day 14','DAY 14','#00798a','#00f0ff'],
+ ['ReJXY63i7e4','🇱🇰 Vice City explore කරන ගමන් chill වෙන්න එන්න! | Grand Theft Auto 6 - Day 13','DAY 13','#6522b5','#ff2e93'],
+ ['FOH3aVEZ-zY','ke9ine live stream replay','REPLAY','#164a9c','#ff7a00']];
+const cols=[['#ff2e93','#ff7a00'],['#00798a','#00f0ff'],['#6522b5','#ff2e93'],['#164a9c','#ff7a00']];
+function fill(c,[id,title],n){const word=(title.match(/Day\s*\d+/i)||['STREAM'])[0].toUpperCase(),[a,b]=cols[n%4];
+  c.innerHTML=`<span class="thumb" style="--a:${a};--b:${b}"><b>${word}</b><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></span><span class="info"><strong>${title}</strong><small>Streamed on YouTube</small></span>`;
+  c.onclick=()=>openVideo(id,title)}
+videos.forEach((v,n)=>{const c=document.createElement('button');c.className='video tilt reveal';fill(c,v,n);$('#cards').append(c)});
+
+const modal=$('#modal'), preview=/claude/.test(location.hostname);
+function openVideo(id,t){$('#mTitle').textContent=t;$('#watch').href='https://www.youtube.com/watch?v='+id;
+  $('#screen').innerHTML=preview?'<p>The player works once the site is hosted. Use the YouTube link below for now.</p>':`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe>`;
+  modal.showModal()}
+$('#close').onclick=()=>modal.close();
+modal.onclose=()=>$('#screen').innerHTML='';modal.onclick=e=>{if(e.target===modal)modal.close()};
+
+// day (0 = Sunday, in UTC), start hour in UTC, what's on, time label
+const gta='GTA VI', drive='Le Mans Ultimate / Euro Truck Simulator', early='16:00 UTC<br>9:30pm SL', late='From 07:00 UTC<br>12:30pm SL';
+const week=[[0,16,gta,early],[1,16,gta,early],[2,16,gta,early],[3,16,gta,early],[4,17,'Community night: '+drive,'17:00 UTC<br>10:30pm SL'],[5,7,gta,late],[6,7,gta,late]];
+const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], HOURS=3;
+function nextStart([d,h]){const n=new Date(),t=new Date();t.setUTCDate(n.getUTCDate()+(d-n.getUTCDay()+7)%7);t.setUTCHours(h,0,0,0);if(t.getTime()+HOURS*36e5<=n)t.setUTCDate(t.getUTCDate()+7);return t}
+let chosen=null;
+let zone='SL';const TZ={UTC:'UTC',SL:'Asia/Colombo',me:undefined};
+const fmt=(s,o)=>new Intl.DateTimeFormat('en-GB',{...o,timeZone:TZ[zone]}).format(nextStart(s));
+function paint(){$$('.slot').forEach((b,i)=>{const s=week[i],wd=fmt(s,{weekday:'short'});
+  b.innerHTML=`<b>${s[0]===4?'Most '+wd:wd}</b><span>${s[2]}</span><span>${s[1]===7?'From ':''}${fmt(s,{hour:'2-digit',minute:'2-digit',hour12:false})}${zone==='UTC'?' UTC':zone==='SL'?' SL':''}</span>`});
+  $$('.tz button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.z===zone))}
+week.forEach((s,i)=>{const b=document.createElement('button');b.className='slot';b.onclick=()=>{chosen=i;tick()};$('#slots').append(b)});
+$$('.tz button').forEach(x=>x.onclick=()=>{zone=x.dataset.z;paint();tick()});paint();
+function tick(){
+  const soonest=week.map((s,i)=>[nextStart(s),i]).sort((a,b)=>a[0]-b[0])[0][1];
+  const i=chosen??soonest,t=nextStart(week[i]),ms=t-Date.now();
+  $$('.slot').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  $('#nextName').textContent=`${week[i][2]}, ${days[week[i][0]]}`;
+  const E=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,''),en=new Date(t.getTime()+HOURS*36e5);
+  $('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('ke9ine live: '+week[i][2])+'&dates='+E(t)+'/'+E(en)+'&recur=RRULE:FREQ=WEEKLY;BYDAY='+['SU','MO','TU','WE','TH','FR','SA'][week[i][0]]+'&details='+encodeURIComponent('Watch live on YouTube')+'&location='+encodeURIComponent(LINKS.youtube);
+  const s=Math.max(0,Math.floor(ms/1000));
+  $('#count').textContent=ms<=0?'Scheduled now':`${Math.floor(s/86400)}d ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s`;
+  const live=nextStart(week[soonest])<=Date.now();
+  if(!liveId)$('#status').textContent=live?'Scheduled now: '+week[soonest][2]:'Next stream: '+week[soonest][2]+', '+days[week[soonest][0]];
+}
+tick();setInterval(tick,1000);
+
+// live status and newest streams come from videos.json (refreshed by the GitHub Action)
+function goLive(id){liveId=id;$('#status').textContent='LIVE NOW on YouTube';$('#liveSec').hidden=false;$('#liveLink').href='https://www.youtube.com/watch?v='+id;
+  $('#liveBox').innerHTML=preview?'<p>The live player shows up once the site is hosted.</p>':`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1" title="ke9ine live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe>`}
+fetch('videos.json?'+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  (d.videos||[]).slice(0,4).forEach((v,n)=>{const c=$$('.video')[n];if(c)fill(c,[v.id,v.title],n)});
+  if(d.live)goLive(d.live)}).catch(()=>{});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&matchMedia('(hover: hover)').matches&&window.gsap){
+  $$('.tilt').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      gsap.to(el,{rotationY:x*12,rotationX:-y*12,transformPerspective:800,duration:.4});
+      el.style.setProperty('--x',(x+.5)*100+'%');el.style.setProperty('--y',(y+.5)*100+'%');
+      el.querySelectorAll('[data-depth]').forEach(l=>gsap.to(l,{x:x*l.dataset.depth,y:y*l.dataset.depth*.5,duration:.4}))});
+    el.addEventListener('pointerleave',()=>{gsap.to(el,{rotationX:0,rotationY:0,duration:.7});gsap.to(el.querySelectorAll('[data-depth]'),{x:0,y:0,duration:.7})});
+  });
+  $$('.magnet').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.3})});
+    el.addEventListener('pointerleave',()=>gsap.to(el,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'}));
+  });
+}
+if(!still&&window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.in',{y:40,opacity:0,filter:'blur(8px)',stagger:.12,duration:.8,ease:'power3.out',clearProps:'filter'});
+  $$('.reveal,.slot').forEach((el,i)=>gsap.from(el,{y:36,opacity:0,duration:.7,delay:(i%3)*.08,clearProps:'opacity',scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
+  gsap.to('.palm',{rotation:2.5,transformOrigin:'50% 100%',duration:3,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  const n=$('[data-count]'),o={v:0};
+  gsap.to(o,{v:+n.dataset.count,duration:1.6,scrollTrigger:{trigger:n,once:true},onUpdate:()=>n.textContent=Math.round(o.v).toLocaleString('en-US')});
+}
+</script>
+</body>
+</html>
