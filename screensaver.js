@@ -3,14 +3,15 @@
   const liveSection = document.getElementById("liveSec");
   if (!liveSection) return;
 
-const images = [
-  "screensaver/screen1.jpg.JPEG",
-  "screensaver/screen2.jpg.JPEG",
-  "screensaver/screen3.jpg.JPEG",
-  "screensaver/screen4.jpg.JPEG"
- ];
+  const images = [
+    "screensaver/screen1.jpg.jpeg",
+    "screensaver/screen2.jpg.jpeg",
+    "screensaver/screen3.jpg.jpeg",
+    "screensaver/screen4.jpg.jpeg"
+  ];
 
   const style = document.createElement("style");
+
   style.textContent = `
     #offlineSlideshow {
       position: relative;
@@ -21,6 +22,7 @@ const images = [
       background: #080914;
       margin: 24px 0;
     }
+
     #offlineSlideshow img {
       position: absolute;
       inset: 0;
@@ -30,9 +32,11 @@ const images = [
       opacity: 0;
       transition: opacity 1.5s ease;
     }
+
     #offlineSlideshow img.active {
       opacity: 1;
     }
+
     #offlineSlideshow .screenLabel {
       position: absolute;
       bottom: 18px;
@@ -44,10 +48,12 @@ const images = [
       text-shadow: 0 2px 8px black;
     }
   `;
+
   document.head.appendChild(style);
 
   const screen = document.createElement("div");
   screen.id = "offlineSlideshow";
+
   screen.innerHTML = `
     <div class="screenLabel">KE9INE AFTER DARK</div>
   `;
@@ -55,8 +61,12 @@ const images = [
   images.forEach((src, index) => {
     const img = document.createElement("img");
     img.src = src;
-    img.alt = "ke9ine offline screensaver";
-    if (index === 0) img.classList.add("active");
+    img.alt = "KE9INE offline screensaver";
+
+    if (index === 0) {
+      img.classList.add("active");
+    }
+
     screen.appendChild(img);
   });
 
