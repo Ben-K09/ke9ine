@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ke9ine | Gaming streams from Neon City</title>
 <meta name="claude:search" content="Animated single-page site for ke9ine, a YouTube gaming streamer with a neon sunset Vice City look. It shows a live-now player when streaming, the latest stream cards that open a player, a weekly schedule with countdown, time zone switch and calendar button, and a Discord community card. The background is a neon night skyline with the Colombo Lotus Tower and a glowing dog-head moon, a nod to the K9 in the name. A muted autoplaying Shorts reel and gentle falling snow add festive motion.">
@@ -216,7 +217,7 @@ videos.forEach((v,n)=>{const c=document.createElement('button');c.className='vid
 
 const modal=$('#modal'), preview=/claude/.test(location.hostname);
 function openVideo(id,t,vert){modal.style.width=vert?'min(92vw,calc(72vh*.5625))':'';$('#screen').style.aspectRatio=vert?'9/16':'';$('#mTitle').textContent=t;$('#watch').href='https://www.youtube.com/watch?v='+id;
-  $('#screen').innerHTML=preview?'<p>The player works once the site is hosted. Use the YouTube link below for now.</p>':`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe>`;
+  $('#screen').innerHTML=preview?'<p>The player works once the site is hosted. Use the YouTube link below for now.</p>':`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe>`;
   modal.showModal()}
 $('#close').onclick=()=>modal.close();
 modal.onclose=()=>$('#screen').innerHTML='';modal.onclick=e=>{if(e.target===modal)modal.close()};
@@ -277,13 +278,13 @@ function renderShorts(list){const row=$('#shortsRow');row.innerHTML='';list.forE
 // The reel plays every short in a loop, muted (browsers only allow muted autoplay)
 function playShorts(n,user){started=true;const o=SH.slice(n).concat(SH.slice(0,n)).map(v=>v.id),box=$('#reelBox');
   $$('.short').forEach((c,i)=>c.classList.toggle('on',i===n));
-  box.innerHTML=preview?'<p style="padding:14px">The Shorts player starts once the site is hosted. Tap a thumbnail to pick a short.</p>':`<iframe src="https://www.youtube.com/embed/${o[0]}?playlist=${o.slice(1).join(',')}&loop=1&autoplay=1&mute=1&playsinline=1&rel=0" title="ke9ine Shorts" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe>`;
+  box.innerHTML=preview?'<p style="padding:14px">The Shorts player starts once the site is hosted. Tap a thumbnail to pick a short.</p>':`<iframe src="https://www.youtube.com/embed/${o[0]}?playlist=${o.slice(1).join(',')}&loop=1&autoplay=1&mute=1&playsinline=1&rel=0" title="ke9ine Shorts" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe>`;
   if(user)box.scrollIntoView({block:'nearest',behavior:'smooth'})}
 renderShorts(SHORTS);
 new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){playShorts(0);ob.disconnect()}},{rootMargin:'200px'}).observe($('#shorts'));
 // live status and newest streams come from videos.json (refreshed by the GitHub Action)
 function goLive(id){liveId=id;$('#status').textContent='LIVE NOW on YouTube';$('#liveSec').hidden=false;$('.hero').classList.add('live');if(window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),100);$('#liveLink').href='https://www.youtube.com/watch?v='+id;
-  $('#liveBox').innerHTML=preview?'<p>The live player shows up once the site is hosted.</p>':`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1" title="ke9ine live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe>`}
+  $('#liveBox').innerHTML=preview?'<p>The live player shows up once the site is hosted.</p>':`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1" title="ke9ine live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe>`}
 fetch('videos.json?'+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   (d.videos||[]).slice(0,4).forEach((v,n)=>{const c=$$('.video')[n];if(c)fill(c,[v.id,v.title],n)});
   if(d.shorts&&d.shorts.length)renderShorts(d.shorts);if(d.live)goLive(d.live)}).catch(()=>{});
