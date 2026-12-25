@@ -4,11 +4,14 @@
   if (!liveSection) return;
 
   const images = [
-    "screensaver/screen1.jpg.jpeg",
-    "screensaver/screen2.jpg.jpeg",
-    "screensaver/screen3.jpg.jpeg",
-    "screensaver/screen4.jpg.jpeg"
+    "screensaver/screen1.jpg.JPEG",
+    "screensaver/screen2.jpg.JPEG",
+    "screensaver/screen3.jpg.JPEG",
+    "screensaver/screen4.jpg.JPEG"
   ];
+
+  // Remove an older slideshow if the script runs again
+  document.getElementById("offlineSlideshow")?.remove();
 
   const style = document.createElement("style");
 
@@ -54,9 +57,10 @@
   const screen = document.createElement("div");
   screen.id = "offlineSlideshow";
 
-  screen.innerHTML = `
-    <div class="screenLabel">KE9INE AFTER DARK</div>
-  `;
+  const label = document.createElement("div");
+  label.className = "screenLabel";
+  label.textContent = "KE9INE AFTER DARK";
+  screen.appendChild(label);
 
   images.forEach((src, index) => {
     const img = document.createElement("img");
@@ -66,6 +70,10 @@
     if (index === 0) {
       img.classList.add("active");
     }
+
+    img.onerror = () => {
+      console.error("Screensaver image not found:", src);
+    };
 
     screen.appendChild(img);
   });
