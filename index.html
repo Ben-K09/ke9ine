@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ke9ine | Gaming streams from Neon City</title>
-<meta name="claude:search" content="Animated single-page site for ke9ine, a YouTube gaming streamer with a neon sunset Vice City look. It shows a live-now player when streaming, the latest stream cards that open a player, a weekly schedule with countdown, time zone switch and calendar button, and a Discord community card. The background is a neon night skyline with the Colombo Lotus Tower and a glowing dog-head moon, a nod to the K9 in the name.">
+<meta name="claude:search" content="Animated single-page site for ke9ine, a YouTube gaming streamer with a neon sunset Vice City look. It shows a live-now player when streaming, the latest stream cards that open a player, a weekly schedule with countdown, time zone switch and calendar button, and a Discord community card. The background is a neon night skyline with the Colombo Lotus Tower and a glowing dog-head moon, a nod to the K9 in the name. A muted autoplaying Shorts reel and gentle falling snow add festive motion.">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Manrope:wght@400;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
 <meta name="description" content="ke9ine: GTA VI livestreams on YouTube with Sinhala commentary, plus racing community nights. See the schedule and join the Discord.">
 <meta property="og:title" content="ke9ine | GTA VI livestreams">
@@ -80,6 +80,20 @@ dialog::backdrop{background:#05030bdd}
 .controls{display:flex;gap:12px;align-items:center;padding:14px;flex-wrap:wrap}.controls span{margin-right:auto}
 .controls button{font:700 .85rem Manrope,sans-serif;cursor:pointer;border:1px solid var(--cyan);background:none;color:#fff;padding:7px 16px;border-radius:99px}
 .tz{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tz button{font:700 .8rem Manrope,sans-serif;color:#fff;background:none;border:1px solid #ffffff33;border-radius:99px;padding:6px 14px;cursor:pointer}.tz button[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
+.shorts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,200px);gap:16px;overflow-x:auto;padding:4px 4px 14px;scroll-snap-type:x mandatory}
+.short{aspect-ratio:9/16;position:relative;border-radius:18px;overflow:hidden;border:1px solid #ffffff14;background:linear-gradient(160deg,#171033,var(--a,#ff2e93));color:#fff;cursor:pointer;scroll-snap-align:start;transition:border-color .2s,box-shadow .2s;padding:0}
+.short:hover,.short:focus-visible{border-color:var(--pink);box-shadow:0 0 26px #ff2e9380}
+.short img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.short .pl{position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;text-shadow:0 0 14px #000}
+.short b{position:absolute;left:10px;bottom:10px;background:#000b;padding:2px 10px;border-radius:99px;font:700 .75rem Manrope,sans-serif}
+.reel{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.phone{width:min(260px,70vw);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:2px solid var(--pink);box-shadow:0 0 40px #ff2e9355;background:#000;display:grid;place-items:center;text-align:center;font-size:.85rem}
+.reel .shorts{grid-auto-flow:row;grid-auto-columns:unset;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));overflow:visible}
+.short.on{border-color:var(--cyan);box-shadow:0 0 22px #00f0ff80}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+.snowbtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff44;background:#141122cc;color:#fff;font-size:1.2rem;cursor:pointer}.snowbtn[aria-pressed=false]{opacity:.5}
+@media(max-width:700px){.reel{grid-template-columns:1fr;justify-items:center}.reel .shorts{width:100%}}
+.kicker{font:700 .9rem Unbounded,sans-serif;letter-spacing:.3em;color:var(--cyan);margin-bottom:10px;text-shadow:0 0 14px var(--cyan)}
 .hero.live{grid-template-columns:1fr;min-height:auto;padding-bottom:0}.hero.live .scene{display:none}#liveSec{padding-top:28px}
 [hidden]{display:none!important}#liveBox{aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--pink);box-shadow:0 0 40px #ff2e9355;display:grid;place-items:center;text-align:center;padding:0}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#0A0812 0,#140a2e 45%,#2a0f45 78%,#4a1250 100%)}
@@ -123,8 +137,9 @@ dialog::backdrop{background:#05030bdd}
 <section class="hero" id="streams">
   <div>
     <div class="badge in"><i></i><span id="status">Checking the schedule</span></div>
+    <div class="kicker in">AYUBOWAN</div>
     <h1><span class="in">WELCOME TO</span><span class="in name">KE9INE</span></h1>
-    <p class="lead in">Endurance racing, long-haul trucking and story games, streamed on YouTube. Mostly Sinhala commentary, and English chat is welcome.</p>
+    <p class="lead in">Not your average Sri Lankan uncle. GTA VI nights, plus racing and trucking, streamed on YouTube. Mostly Sinhala commentary, and English chat is welcome.</p>
     <div class="row in"><a class="btn magnet" data-link="subscribe">Subscribe on YouTube</a><a class="btn ghost magnet" href="#highlights">See highlights</a></div>
   </div>
   <div class="scene tilt in" aria-label="Neon sunset with palm trees">
@@ -138,6 +153,8 @@ dialog::backdrop{background:#05030bdd}
 <section id="liveSec" hidden><h2>🔴 Live now</h2><div id="liveBox"></div><p class="muted" style="margin-top:10px">Playing muted. Tap the speaker icon in the player to hear it.</p><p style="margin-top:14px"><a class="btn ghost" id="liveLink" target="_blank" rel="noopener">Open on YouTube</a></p></section>
 
 <section id="highlights"><h2 class="reveal">Latest streams and highlights</h2><div class="cards" id="cards"></div></section>
+
+<section id="shorts"><h2 class="reveal">Shorts</h2><div class="reel"><div class="phone" id="reelBox"></div><div class="shorts" id="shortsRow"></div></div></section>
 
 <section id="schedule" class="split">
   <div>
@@ -198,7 +215,7 @@ function fill(c,[id,title],n){const word=(title.match(/Day\s*\d+/i)||['STREAM'])
 videos.forEach((v,n)=>{const c=document.createElement('button');c.className='video tilt reveal';fill(c,v,n);$('#cards').append(c)});
 
 const modal=$('#modal'), preview=/claude/.test(location.hostname);
-function openVideo(id,t){$('#mTitle').textContent=t;$('#watch').href='https://www.youtube.com/watch?v='+id;
+function openVideo(id,t,vert){modal.style.width=vert?'min(92vw,calc(72vh*.5625))':'';$('#screen').style.aspectRatio=vert?'9/16':'';$('#mTitle').textContent=t;$('#watch').href='https://www.youtube.com/watch?v='+id;
   $('#screen').innerHTML=preview?'<p>The player works once the site is hosted. Use the YouTube link below for now.</p>':`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe>`;
   modal.showModal()}
 $('#close').onclick=()=>modal.close();
@@ -241,12 +258,35 @@ tick();setInterval(tick,1000);
     x+=bw+r()*6}}
   const T='<g stroke="#00F0FF" stroke-width="1.5" fill="#0d0a1c"><path d="M900 380L912 300H928L940 380Z"/><rect x="916" y="112" width="8" height="190"/><path d="M920 22C900 52 890 82 898 112H942C950 82 940 52 920 22Z"/><ellipse cx="920" cy="112" rx="26" ry="6"/><path d="M920 28V108M906 60C908 80 910 96 914 110M934 60C932 80 930 96 926 110" fill="none" stroke-width=".8"/></g><circle cx="920" cy="14" r="3" fill="#FF2E93" class="blink"/><rect x="919.5" y="14" width="1" height="10" fill="#FF2E93"/>';
   $('#city').innerHTML=`<defs><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2e93" stop-opacity="0"/><stop offset=".7" stop-color="#ff2e93" stop-opacity=".22"/><stop offset="1" stop-color="#ff7a00" stop-opacity=".4"/></linearGradient></defs><rect y="140" width="1600" height="240" fill="url(#hz)"/><path d="${back}" fill="#1a0f38"/>${T}<path d="${front}" fill="#0A0812"/><path d="${w.p}" fill="#FF2E93"/><path d="${w.c}" fill="#00F0FF"/><path d="${w.o}" fill="#FF7A00"/><path d="${w.b}" fill="#00F0FF" class="blink"/>`})();
+// Falling snow (respects reduced motion, toggle button bottom right)
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.createElement('canvas'),g=cv.getContext('2d'),btn=document.createElement('button');let W,H,raf,on=true;const fl=[];
+  cv.id='snow';cv.setAttribute('aria-hidden','true');btn.className='snowbtn';btn.textContent='❄';btn.setAttribute('aria-label','Toggle snow');btn.setAttribute('aria-pressed','true');document.body.append(cv,btn);
+  const mk=r=>({x:Math.random()*W,y:r?Math.random()*H:-8,r:.8+Math.random()*2.4,v:.4+Math.random()*1.1,p:Math.random()*6.28,s:.3+Math.random()*.7});
+  function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);const n=Math.min(130,Math.round(W/9));while(fl.length<n)fl.push(mk(true));fl.length=n}
+  function draw(){g.clearRect(0,0,W,H);g.fillStyle='#fff';for(const f of fl){f.y+=f.v*(.6+f.r/3);f.p+=.01*f.s;f.x+=Math.sin(f.p)*.5+.15;if(f.y>H+6||f.x>W+6){Object.assign(f,mk(false));f.x=Math.random()*W}g.globalAlpha=.35+f.r/4*.6;g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill()}raf=requestAnimationFrame(draw)}
+  btn.onclick=()=>{on=!on;btn.setAttribute('aria-pressed',on);cancelAnimationFrame(raf);if(on)draw();else g.clearRect(0,0,W,H)};
+  addEventListener('resize',size);size();draw()})();
+// Shorts row (titles and IDs can be edited in videos.json)
+const SHORTS=['LWbPfoSOjjo','70PO7MLWXm8','vR1hBCNn5aI','bxlcTceoKr4','iOFmLLutViE'].map((id,n)=>({id,title:'Short '+(n+1)}));
+let SH=SHORTS,shKey='',started=false;
+function renderShorts(list){const row=$('#shortsRow');row.innerHTML='';list.forEach((v,n)=>{const c=document.createElement('button');c.className='short';c.setAttribute('aria-label','Play '+v.title);
+  c.innerHTML=`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.remove()"><span class="pl">▶</span><b>${v.title}</b>`;
+  c.style.setProperty('--a',cols[n%4][0]);c.onclick=()=>playShorts(n,true);row.append(c)});
+  const key=list.map(v=>v.id).join();if(key!==shKey){shKey=key;SH=list;if(started)playShorts(0)}}
+// The reel plays every short in a loop, muted (browsers only allow muted autoplay)
+function playShorts(n,user){started=true;const o=SH.slice(n).concat(SH.slice(0,n)).map(v=>v.id),box=$('#reelBox');
+  $$('.short').forEach((c,i)=>c.classList.toggle('on',i===n));
+  box.innerHTML=preview?'<p style="padding:14px">The Shorts player starts once the site is hosted. Tap a thumbnail to pick a short.</p>':`<iframe src="https://www.youtube.com/embed/${o[0]}?playlist=${o.slice(1).join(',')}&loop=1&autoplay=1&mute=1&playsinline=1&rel=0" title="ke9ine Shorts" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe>`;
+  if(user)box.scrollIntoView({block:'nearest',behavior:'smooth'})}
+renderShorts(SHORTS);
+new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){playShorts(0);ob.disconnect()}},{rootMargin:'200px'}).observe($('#shorts'));
 // live status and newest streams come from videos.json (refreshed by the GitHub Action)
 function goLive(id){liveId=id;$('#status').textContent='LIVE NOW on YouTube';$('#liveSec').hidden=false;$('.hero').classList.add('live');if(window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),100);$('#liveLink').href='https://www.youtube.com/watch?v='+id;
   $('#liveBox').innerHTML=preview?'<p>The live player shows up once the site is hosted.</p>':`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1" title="ke9ine live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;height:100%;border:0"></iframe>`}
 fetch('videos.json?'+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   (d.videos||[]).slice(0,4).forEach((v,n)=>{const c=$$('.video')[n];if(c)fill(c,[v.id,v.title],n)});
-  if(d.live)goLive(d.live)}).catch(()=>{});
+  if(d.shorts&&d.shorts.length)renderShorts(d.shorts);if(d.live)goLive(d.live)}).catch(()=>{});
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!still&&matchMedia('(hover: hover)').matches&&window.gsap){
   $$('.tilt').forEach(el=>{
