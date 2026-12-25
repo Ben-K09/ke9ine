@@ -94,6 +94,7 @@ dialog::backdrop{background:#05030bdd}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
 .snowbtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff44;background:#141122cc;color:#fff;font-size:1.2rem;cursor:pointer}.snowbtn[aria-pressed=false]{opacity:.5}
 @media(max-width:700px){.reel{grid-template-columns:1fr;justify-items:center}.reel .shorts{width:100%}}
+.fb{display:grid;place-content:center;justify-items:center;gap:14px;width:100%;height:100%;padding:18px;color:#fff;text-align:center;font-weight:700}
 .kicker{font:700 .9rem Unbounded,sans-serif;letter-spacing:.3em;color:var(--cyan);margin-bottom:10px;text-shadow:0 0 14px var(--cyan)}
 .hero.live{grid-template-columns:1fr;min-height:auto;padding-bottom:0}.hero.live .scene{display:none}#liveSec{padding-top:28px}
 [hidden]{display:none!important}#liveBox{aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--pink);box-shadow:0 0 40px #ff2e9355;display:grid;place-items:center;text-align:center;padding:0}
@@ -155,7 +156,7 @@ dialog::backdrop{background:#05030bdd}
 
 <section id="highlights"><h2 class="reveal">Latest streams and highlights</h2><div class="cards" id="cards"></div></section>
 
-<section id="shorts"><h2 class="reveal">Shorts</h2><div class="reel"><div class="phone" id="reelBox"></div><div class="shorts" id="shortsRow"></div></div></section>
+<section id="shorts"><h2 class="reveal">Shorts</h2><div class="reel"><div class="phone" id="reelBox"></div><div class="shorts" id="shortsRow"></div><p class="muted" style="grid-column:1/-1"><a id="reelLink" href="https://www.youtube.com/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">Player not working? Watch this Short on YouTube</a></p></div></section>
 
 <section id="schedule" class="split">
   <div>
@@ -217,8 +218,8 @@ videos.forEach((v,n)=>{const c=document.createElement('button');c.className='vid
 
 const modal=$('#modal'), preview=/claude/.test(location.hostname);
 function openVideo(id,t,vert){modal.style.width=vert?'min(92vw,calc(72vh*.5625))':'';$('#screen').style.aspectRatio=vert?'9/16':'';$('#mTitle').textContent=t;$('#watch').href='https://www.youtube.com/watch?v='+id;
-  $('#screen').innerHTML=preview?'<p>The player works once the site is hosted. Use the YouTube link below for now.</p>':`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe>`;
-  modal.showModal()}
+  $('#screen').innerHTML=preview?'<p>The player works once the site is hosted. Use the YouTube link below for now.</p>':`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&enablejsapi=1${OR}" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe>`;
+  modal.showModal();if(!preview)guard($('#screen'),id)}
 $('#close').onclick=()=>modal.close();
 modal.onclose=()=>$('#screen').innerHTML='';modal.onclick=e=>{if(e.target===modal)modal.close()};
 
@@ -268,8 +269,17 @@ tick();setInterval(tick,1000);
   function draw(){g.clearRect(0,0,W,H);g.fillStyle='#fff';for(const f of fl){f.y+=f.v*(.6+f.r/3);f.p+=.01*f.s;f.x+=Math.sin(f.p)*.5+.15;if(f.y>H+6||f.x>W+6){Object.assign(f,mk(false));f.x=Math.random()*W}g.globalAlpha=.35+f.r/4*.6;g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill()}raf=requestAnimationFrame(draw)}
   btn.onclick=()=>{on=!on;btn.setAttribute('aria-pressed',on);cancelAnimationFrame(raf);if(on)draw();else g.clearRect(0,0,W,H)};
   addEventListener('resize',size);size();draw()})();
+// If YouTube refuses to play the embed (ad blockers, privacy modes, in-app browsers), show a clear link instead of an error
+function guard(box,id){const fr=box.querySelector('iframe');if(!fr)return;
+  if(box._h)removeEventListener('message',box._h);
+  const h=e=>{if(e.source!==fr.contentWindow)return;let d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(_){return}
+    if(d&&d.event==='onError'){removeEventListener('message',h);
+      box.innerHTML=`<a class="fb" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" style="background:linear-gradient(#0A0812cc,#0A0812e6),url(https://i.ytimg.com/vi/${id}/hqdefault.jpg) center/cover"><span>Your browser or ad blocker is blocking the embedded player.</span><span class="btn">Watch on YouTube</span></a>`}};
+  box._h=h;addEventListener('message',h);
+  fr.addEventListener('load',()=>{let n=0;const t=setInterval(()=>{try{fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(_){}if(++n>12)clearInterval(t)},500)})}
 // Shorts row (titles and IDs can be edited in videos.json)
 const SHORTS=['LWbPfoSOjjo','70PO7MLWXm8','vR1hBCNn5aI','bxlcTceoKr4','iOFmLLutViE'].map((id,n)=>({id,title:'Short '+(n+1)}));
+const OR=location.protocol.startsWith('http')?'&origin='+encodeURIComponent(location.origin):'';
 let SH=SHORTS,shKey='',started=false;
 function renderShorts(list){const row=$('#shortsRow');row.innerHTML='';list.forEach((v,n)=>{const c=document.createElement('button');c.className='short';c.setAttribute('aria-label','Play '+v.title);
   c.innerHTML=`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.remove()"><span class="pl">▶</span><b>${v.title}</b>`;
@@ -277,14 +287,14 @@ function renderShorts(list){const row=$('#shortsRow');row.innerHTML='';list.forE
   const key=list.map(v=>v.id).join();if(key!==shKey){shKey=key;SH=list;if(started)playShorts(0)}}
 // The reel plays every short in a loop, muted (browsers only allow muted autoplay)
 function playShorts(n,user){started=true;const o=SH.slice(n).concat(SH.slice(0,n)).map(v=>v.id),box=$('#reelBox');
-  $$('.short').forEach((c,i)=>c.classList.toggle('on',i===n));
-  box.innerHTML=preview?'<p style="padding:14px">The Shorts player starts once the site is hosted. Tap a thumbnail to pick a short.</p>':`<iframe src="https://www.youtube.com/embed/${o[0]}?playlist=${o.slice(1).join(',')}&loop=1&autoplay=1&mute=1&playsinline=1&rel=0" title="ke9ine Shorts" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe>`;
-  if(user)box.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  $$('.short').forEach((c,i)=>c.classList.toggle('on',i===n));$('#reelLink').href='https://www.youtube.com/shorts/'+o[0];
+  box.innerHTML=preview?'<p style="padding:14px">The Shorts player starts once the site is hosted. Tap a thumbnail to pick a short.</p>':`<iframe src="https://www.youtube-nocookie.com/embed/${o[0]}?playlist=${o.slice(1).join(',')}&loop=1&autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1${OR}" title="ke9ine Shorts" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe>`;
+  if(!preview)guard(box,o[0]);if(user)box.scrollIntoView({block:'nearest',behavior:'smooth'})}
 renderShorts(SHORTS);
 new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){playShorts(0);ob.disconnect()}},{rootMargin:'200px'}).observe($('#shorts'));
 // live status and newest streams come from videos.json (refreshed by the GitHub Action)
-function goLive(id){liveId=id;$('#status').textContent='LIVE NOW on YouTube';$('#liveSec').hidden=false;$('.hero').classList.add('live');if(window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),100);$('#liveLink').href='https://www.youtube.com/watch?v='+id;
-  $('#liveBox').innerHTML=preview?'<p>The live player shows up once the site is hosted.</p>':`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1" title="ke9ine live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe>`}
+function goLive(id){liveId=id;$('#status').textContent='LIVE NOW on YouTube';$('#liveSec').hidden=false;$('.hero').classList.add('live');if(window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),100);$('#liveLink').href='https://www.youtube.com/watch?v='+id;setTimeout(()=>{if(!preview)guard($('#liveBox'),id)},0);
+  $('#liveBox').innerHTML=preview?'<p>The live player shows up once the site is hosted.</p>':`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&enablejsapi=1${OR}" title="ke9ine live stream" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0"></iframe>`}
 fetch('videos.json?'+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   (d.videos||[]).slice(0,4).forEach((v,n)=>{const c=$$('.video')[n];if(c)fill(c,[v.id,v.title],n)});
   if(d.shorts&&d.shorts.length)renderShorts(d.shorts);if(d.live)goLive(d.live)}).catch(()=>{});
