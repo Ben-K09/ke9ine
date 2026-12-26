@@ -18,12 +18,12 @@
   style.textContent = `
     #offlineSlideshow {
       position: relative;
-      width: min(640px, 88vw);
+      width: min(480px, 86vw);
       aspect-ratio: 16 / 9;
       overflow: hidden;
       border-radius: 16px;
       background: #080914;
-      margin: 24px auto;
+      margin: 40px auto;
       border: 1px solid #ff2e9355;
       box-shadow: 0 0 30px #ff2e9340;
     }
