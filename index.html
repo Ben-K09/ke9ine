@@ -167,7 +167,7 @@ dialog::backdrop{background:#05030bdd}
 </div>
 <nav>
   <a class="logo" href="#top"><img class="logoimg" src="logo.png" alt="" width="34" height="34" onerror="this.remove()">ke9ine</a>
-  <div class="links"><a href="#streams">Live/Streams</a><a href="#highlights">Highlights</a><a href="#schedule">Schedule</a><a href="#socials">Socials</a></div>
+  <div class="links"><a href="#streams">Live/Streams</a><a href="#highlights">Highlights</a><a href="#play">Play</a><a href="#schedule">Schedule</a><a href="#socials">Socials</a></div>
   <a class="btn small magnet" data-link="youtube">WATCH ON YOUTUBE</a>
 <div class="lights" id="lights" aria-hidden="true"></div>
 </nav>
@@ -197,6 +197,9 @@ dialog::backdrop{background:#05030bdd}
 
 <div class="divider" aria-hidden="true"><svg class="l" viewBox="0 0 100 160"><use href="#p"/></svg><svg class="r" viewBox="0 0 100 160"><use href="#p"/></svg></div>
 <section id="shorts"><h2 class="reveal">Shorts</h2><div class="reel"><div class="phone" id="reelBox"></div><div class="shorts" id="shortsRow"></div><p class="muted" style="grid-column:1/-1"><a id="reelLink" href="https://www.youtube.com/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">Player not working? Watch this Short on YouTube</a></p></div></section>
+
+<div class="divider" aria-hidden="true"><svg class="l" viewBox="0 0 100 160"><use href="#p"/></svg><svg class="r" viewBox="0 0 100 160"><use href="#p"/></svg></div>
+<section id="play"><h2 class="reveal">Play</h2><p class="muted" style="margin:-16px 0 24px">Two quick games while you wait for the stream. Beat your best score!</p><div id="arcade"></div></section>
 
 <div class="divider" aria-hidden="true"><svg class="l" viewBox="0 0 100 160"><use href="#p"/></svg><svg class="r" viewBox="0 0 100 160"><use href="#p"/></svg></div>
 <section id="schedule" class="split">
@@ -381,5 +384,6 @@ if(!still&&window.gsap&&window.ScrollTrigger){
 </script>
 <script src="live-refresh.js?v=3"></script>
 <script src="screensaver.js?v=3"></script>
+<script src="games.js?v=1"></script>
 </body>
 </html>
