@@ -104,7 +104,7 @@ dialog::backdrop{background:#05030bdd}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#0A0812 0,#140a2e 45%,#2a0f45 78%,#4a1250 100%)}
 .bg::after{content:"";position:absolute;inset:0;background:#0A08124d;pointer-events:none}
 .bg svg{position:absolute;left:0;top:0;width:100%;height:100%}
-#moon{position:absolute;left:50%;bottom:12vh;width:min(62vh,92vw);aspect-ratio:1;translate:-50% 0;opacity:.6}
+#moon{position:absolute;left:50%;bottom:12vh;width:min(62vh,92vw);aspect-ratio:1;translate:-50% 0;opacity:.8}
 #moon svg{width:100%;height:100%}
 #city{top:auto;bottom:0;height:40vh}
 .tw{animation:tw 3.2s ease-in-out infinite}.blink{animation:tw 2.4s steps(2) infinite}
@@ -156,13 +156,12 @@ dialog::backdrop{background:#05030bdd}
       <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2e93"/><stop offset="1" stop-color="#ff7a00"/></linearGradient>
       <linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00F0FF"/><stop offset="1" stop-color="#FF2E93"/></linearGradient>
       <mask id="mm"><rect width="240" height="240" fill="#fff"/><rect y="150" width="240" height="4"/><rect y="168" width="240" height="6"/><rect y="188" width="240" height="8"/><rect y="210" width="240" height="11"/></mask>
+      <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="176" y2="0"><stop offset="0" stop-color="#E0149F"/><stop offset="1" stop-color="#FF9A62"/></linearGradient>
+      <filter id="gn" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    <circle cx="120" cy="120" r="114" fill="url(#mg)" mask="url(#mm)"/>
-    <g transform="translate(20 28)" filter="url(#gl)"><path fill="#0A0812" stroke="url(#dg)" stroke-width="3" stroke-linejoin="round" d="M100 60L132 52L156 10L170 78L172 112L148 150L120 178L100 184L80 178L52 150L28 112L30 78L44 10L68 52Z"/>
-      <path d="M62 92L88 100L64 106Z" fill="#00F0FF"/><path d="M138 92L112 100L136 106Z" fill="#00F0FF"/>
-      <path d="M88 150L112 150L100 164Z" fill="#FF2E93"/><path d="M100 112V150" stroke="url(#dg)" stroke-width="2"/>
-    </g>
+    <circle cx="120" cy="120" r="114" fill="url(#mg)" fill-opacity=".4" mask="url(#mm)"/>
+    <g transform="translate(32 30)" filter="url(#gn)"><path d="M103.2 0.0L75.9 68.3L63.7 66.8L51.6 77.4L1.5 80.4L0.0 88.0L9.1 107.7L19.7 113.8L18.2 118.3L9.1 121.4L16.7 133.5L68.3 141.1L130.5 180.6L176.0 97.1L154.8 85.0Z" fill="url(#lg)" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linejoin="round"/></g>
   </svg></div>
   <svg id="city" viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice"></svg>
 </div>
