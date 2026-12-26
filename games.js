@@ -149,7 +149,7 @@
 
   // ---------- engine ----------
   const G = { race, fetch: fetchG }, best = { race: store.get('k9best_race'), fetch: store.get('k9best_fetch') };
-  let cur = race, state = 'ready', last = 0, raf = 0, visible = true, lock = 0;
+  let cur = race, state = 'ready', last = 0, raf = 0, visible = true, lock = 0, playT = 0;
   const px = e => (e.clientX - cv.getBoundingClientRect().left) / cv.getBoundingClientRect().width * W;
   function showBest() { bestEl.textContent = 'Best: ' + best[cur.id]; }
   function overlay() {
@@ -164,26 +164,28 @@
   function render() { cur.draw(); overlay(); }
   function frame(t) {
     raf = 0; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
-    if (state === 'play') cur.update(dt);
+    if (state === 'play') { playT += dt; cur.update(dt); }
     render();
     if (state === 'play' && visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
   function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function start() {
     if (performance.now() < lock) return;
-    if (state === 'ready' || state === 'over') cur.reset();
+    if (state === 'ready' || state === 'over') { cur.reset(); playT = 0; }
     state = 'play'; kick();
   }
   function over() {
     state = 'over'; lock = performance.now() + 600;
     if (cur.score > best[cur.id]) { best[cur.id] = cur.score; store.set('k9best_' + cur.id, cur.score); }
     showBest();
+    document.dispatchEvent(new CustomEvent('k9:gameover', { detail: { game: cur.id, score: cur.score | 0, secs: Math.max(1, Math.round(playT)) } }));
   }
   function pause() { if (state === 'play') { state = 'paused'; render(); } }
   function select(id) {
     cancelAnimationFrame(raf); raf = 0; cur = G[id]; cur.reset(); state = 'ready';
     host.querySelectorAll('.arc-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.g === id));
     helpEl.textContent = cur.help; showBest(); render();
+    document.dispatchEvent(new CustomEvent('k9:select', { detail: { game: id } }));
   }
   host.querySelectorAll('.arc-tabs button').forEach(b => b.onclick = () => select(b.dataset.g));
   cv.addEventListener('pointerdown', e => { cv.focus({ preventScroll: true }); if (state !== 'play') { start(); return; } if (cur.tap) cur.tap(px(e)); });
