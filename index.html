@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A0812">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ke9ine">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ke9ine | Gaming streams from Neon City</title>
 <meta name="claude:search" content="Animated single-page site for ke9ine, a YouTube gaming streamer with a neon sunset Vice City look. It shows a live-now player when streaming, the latest stream cards that open a player, a weekly schedule with countdown, time zone switch and calendar button, and a Discord community card. The background is a neon night skyline with the Colombo Lotus Tower and a glowing dog-head moon, a nod to the K9 in the name. A muted autoplaying Shorts reel and gentle falling snow add festive motion.">
@@ -167,7 +173,7 @@ dialog::backdrop{background:#05030bdd}
 </div>
 <nav>
   <a class="logo" href="#top"><img class="logoimg" src="logo.png" alt="" width="34" height="34" onerror="this.remove()">ke9ine</a>
-  <div class="links"><a href="#streams">Live/Streams</a><a href="#highlights">Highlights</a><a href="#play">Play</a><a href="#schedule">Schedule</a><a href="#socials">Socials</a></div>
+  <div class="links"><a href="#streams">Live/Streams</a><a href="#highlights">Highlights</a><a href="#play">Play</a><a href="#chat">Chat</a><a href="#schedule">Schedule</a><a href="#socials">Socials</a></div>
   <a class="btn small magnet" data-link="youtube">WATCH ON YOUTUBE</a>
 <div class="lights" id="lights" aria-hidden="true"></div>
 </nav>
@@ -236,7 +242,7 @@ dialog::backdrop{background:#05030bdd}
   <div class="drift" aria-hidden="true"></div>
 </footer>
 
-<div class="mbar"><a href="#top"><span>🔴</span>Live</a><a href="#shorts"><span>▶</span>Shorts</a><a href="#schedule"><span>🗓</span>Schedule</a><a href="#socials"><span>💬</span>Join</a></div>
+<div class="mbar"><a href="#top"><span>🔴</span>Live</a><a href="#play"><span>🎮</span>Play</a><a href="#chat"><span>💬</span>Chat</a><a href="#schedule"><span>🗓</span>Schedule</a></div>
 
 <dialog id="modal" aria-labelledby="mTitle">
   <div class="screen" id="screen" style="padding:0"></div>
@@ -385,6 +391,9 @@ if(!still&&window.gsap&&window.ScrollTrigger){
 <script src="live-refresh.js?v=3"></script>
 <script src="screensaver.js?v=3"></script>
 <script src="games.js?v=2"></script>
-<script src="auth.js?v=2"></script>
+<script src="config.js?v=1"></script>
+<script src="auth.js?v=3"></script>
+<script src="chat.js?v=1"></script>
+<script src="app.js?v=1"></script>
 </body>
 </html>

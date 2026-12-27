@@ -1,14 +1,9 @@
 // ke9ine accounts + leaderboard, powered by Supabase (free plan). Games still work without it.
-// After you create the Supabase project, paste your two values here. Both are safe to be public.
-const K9_CONFIG = {
-  url: 'https://hnjplwmcbtoyqfegqevt.supabase.co',      // 
-  anonKey: 'sb_publishable_e83e0hN7EY-7pCpPYbIFug_CTQpEw7s',  // 
-  oauth: []     // optional social logins you switched on in Supabase, e.g. ['discord']
-};
+// Your Supabase values live in config.js (so updating this file never erases them).
 (() => {
   const host = document.getElementById('arcade');
   if (!host) return;
-  const { url, anonKey, oauth } = K9_CONFIG;
+  const CFG = typeof K9_CONFIG !== 'undefined' ? K9_CONFIG : {}, url = CFG.url, anonKey = CFG.anonKey, oauth = CFG.oauth || [];
   const NAMES = { race: 'Neon Road Racer', fetch: 'K9 Fetch' };
   const $ = s => document.querySelector(s);
   const st = document.createElement('style');
@@ -36,6 +31,7 @@ const K9_CONFIG = {
   const dlg = $('#loginDlg'), err = t => { $('#ldErr').textContent = t || ''; };
   let sb, user = null, profile = null, pending = null, askedName = false, game = host.querySelector('.arc-tabs [aria-selected=true]').dataset.g;
   const myBest = {};
+  window.K9 = { get sb() { return sb; }, get user() { return user; }, get profile() { return profile; }, login() { openDlg('email'); } };
 
   function openDlg(step, email) {
     err('');
@@ -103,6 +99,7 @@ const K9_CONFIG = {
     renderAcct(); await loadBoard();
     if (user && !profile && !askedName) { askedName = true; openDlg('name'); }
     else if (user && profile && pending) { const d = pending; pending = null; submit(d); }
+    document.dispatchEvent(new CustomEvent('k9:auth'));
   }
   document.addEventListener('k9:select', e => { game = e.detail.game; loadBoard(); });
   document.addEventListener('k9:gameover', e => submit(e.detail));
