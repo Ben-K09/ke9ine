@@ -1,10 +1,9 @@
-
 name: Update YouTube live status
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/20 * * * *"
 
 permissions:
   contents: write
